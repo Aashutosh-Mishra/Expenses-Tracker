@@ -1,0 +1,179 @@
+/* === Light/Dark Theme Wrapper === */
+
+/* Light theme (default) */
+.main-wrapper.light {
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  color: #111;
+  align-items: flex-start;
+}
+
+/* 🌙 Dark theme */
+.main-wrapper.dark {
+  background: linear-gradient(135deg, #1f1f1f, #3a3a3a);
+  color: #eee;
+  align-items: flex-start;
+}
+
+/* === Base Styles === */
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* === Main Card === */
+
+.main-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.glass-card {
+  max-width: 500px;
+  width: 100%;
+  border-radius: 20px;
+  padding: 40px;
+  margin: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* 🌙 Override glass background in dark mode */
+.dark .glass-card {
+  background-color: rgba(0, 0, 0, 0.4);
+  color: #fff;
+}
+
+/* === Header === */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toggle {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* === Input Section === */
+
+.input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.input-area input {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* 🌙 Input styling for dark mode */
+.dark .input-area input {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.input-area button {
+  padding: 12px;
+  background-color: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.input-area button:hover {
+  background-color: #574fd2;
+}
+
+/* === Expenses List === */
+
+.expenses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Expense card layout with side-by-side title & amount */
+.expense-item {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  padding: 15px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 40px;
+  align-items: center;
+  backdrop-filter: blur(8px);
+  transition: 0.3s;
+}
+
+/* 🌙 Dark mode for each expense card */
+.dark .expense-item {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f1f1;
+}
+
+/* Text styles */
+.expense-item .title {
+  font-size: 17px;
+  color: inherit;
+  font-weight: 500;
+}
+
+.expense-item .amount {
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: inherit;
+}
+
+/* Delete button */
+.expense-item button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #ff4b5c;
+  cursor: pointer;
+}
+
+.expense-item button:hover {
+  color: #e60000;
+}
+
+/* === Total Section === */
+
+.total {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Empty message */
+.empty {
+  text-align: center;
+  color: #888;
+}
+
+/* 🌙 Dark mode empty text color */
+.dark .empty {
+  color: #aaa;
+}
